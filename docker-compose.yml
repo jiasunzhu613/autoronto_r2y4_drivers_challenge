@@ -1,0 +1,22 @@
+services:
+  # Run container for ROS2 Humble Dev Environment
+  driver:
+    # Build image from dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - ROS_DISTRO=humble # Change for any version of ROS2
+
+    # Enable interactive shell, equivalent to -it for docker run commands
+    # Also keep open in background
+    stdin_open: true
+    tty: true
+
+    # Mount local files into docker container
+    volumes:
+      - ./src:/driver_challenge/src
+
+    # Allow GUI access and access to host network
+    privileged: true
+    network_mode: host
